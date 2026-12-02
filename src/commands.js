@@ -120,7 +120,7 @@ function tokenHeader(info, mint) {
 
 export const help = ctx => ctx.reply(
 `<b>LANTERN — Solana trading bot</b>
-<i>Per-user wallets: each user trades from their own Phantom.</i>
+<i>Per-user wallets: trade from your Lantern wallet or Phantom — the bot never holds your keys.</i>
 
 <b>Market</b>
 /price &lt;token&gt; — live price + 24h change
@@ -140,7 +140,7 @@ export const help = ctx => ctx.reply(
 /watchlist — your list with live prices
 
 <b>Trading</b>
-/buy &lt;token&gt; &lt;amount&gt; — opens the trade page, you sign in Phantom
+/buy &lt;token&gt; &lt;amount&gt; — opens the trade page, you sign with your own wallet
 /sell &lt;token&gt; &lt;amount&gt; — same, sell side
 Amounts: <code>/buy bonk 0.1</code> (SOL) · <code>/buy bonk $5</code> · <code>/buy bonk 50%</code>
         <code>/sell bonk 1m</code> (tokens) · <code>/sell bonk 100%</code>
@@ -524,12 +524,12 @@ export async function proposeTrade(ctx, side) {
     `Amount: <b>${esc(amountStr)}</b>`,
     '',
     `<i>Tap the button below to open the trade page.</i>`,
-    `<i>You'll connect Phantom and sign the swap yourself — your key never leaves your wallet.</i>`
+    `<i>You'll sign the swap with your own wallet (Lantern wallet or Phantom) — your key never leaves your device.</i>`
   ];
 
   const keyboard = {
     inline_keyboard: [[
-      { text: `🔐 Open ${side.toUpperCase()} in Phantom`, url: tradeUrl }
+      { text: `🔐 Open ${side.toUpperCase()} in Lantern`, url: tradeUrl }
     ]]
   };
 
